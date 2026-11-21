@@ -6,7 +6,7 @@
  </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="StyleCop.Analyzers.Unstable">
+    <PackageReference Include="StyleCop.Analyzers">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -47,7 +47,9 @@
   </ItemGroup>
   
   <ItemGroup Condition="'$(IsPackable)' == 'true'">
-    <PackageReference Include="Microsoft.SourceLink.GitHub" >
+    <!-- net6.0 uses the Source Link that is part of the .NET SDK instead of the package: the package versions that support net6.0
+         have a known vulnerability (GHSA-23fw-v26w-5fgq), and the later ones need a System.IO.Hashing that does not support net6.0. -->
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Condition="'$(TargetFramework)' != 'net6.0'">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>

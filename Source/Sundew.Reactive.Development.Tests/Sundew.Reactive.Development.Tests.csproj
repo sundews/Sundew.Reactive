@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>    
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <EmbedUntrackedSources>false</EmbedUntrackedSources>
     <Configurations>Debug;Release;Debug-Publish;Release-Publish</Configurations>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -25,6 +25,13 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Sundew.Reactive\Sundew.Reactive.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="coverlet.collector">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
 </Project>
