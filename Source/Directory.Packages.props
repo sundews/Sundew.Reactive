@@ -12,12 +12,12 @@
     <PackageVersion Include="Microsoft.VisualStudio.Threading" Version="18.12.1" />
     <PackageVersion Include="PolySharp" Version="1.17.1" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
-    <PackageVersion Include="Sundew.Base.Collections" Version="18.0.1-u20261220-101946-ci" />
-    <PackageVersion Include="Sundew.Base.Collections.Linq" Version="18.0.1-u20261220-101946-ci" />
-    <PackageVersion Include="Sundew.Base.Collections.Primitives" Version="18.0.1-u20261220-101946-ci" />
-    <PackageVersion Include="Sundew.Base.Threading" Version="18.0.1-u20261220-101946-ci" />
-    <PackageVersion Include="Sundew.DiscriminatedUnions" Version="7.0.1-u20261220-095927-ci" />
-    <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.18-u20261220-090545-ci" />
+    <PackageVersion Include="Sundew.Base.Collections" Version="19.0.0" />
+    <PackageVersion Include="Sundew.Base.Collections.Linq" Version="19.0.0" />
+    <PackageVersion Include="Sundew.Base.Collections.Primitives" Version="19.0.0" />
+    <PackageVersion Include="Sundew.Base.Threading" Version="19.0.0" />
+    <PackageVersion Include="Sundew.DiscriminatedUnions" Version="7.0.1" />
+    <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.18" />
     <PackageVersion Include="System.Security.Permissions" Version="11.0.0" />
     <PackageVersion Include="TUnit" Version="1.87.12" />
   </ItemGroup>
