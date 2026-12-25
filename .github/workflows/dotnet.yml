@@ -9,7 +9,8 @@ on:
   pull_request:
 
 concurrency:
-  group: ${{ github.ref == 'refs/tags/release' && github.ref || github.run_id }}
+  group: cancel-c
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -124,7 +125,9 @@ jobs:
     - name: 'Publish package(s)'
       id: publish
       if: ${{ steps.stage.outputs.stage != 'none' }}
-      run: cb -c "spt|push -s ${{ steps.stage.outputs.pushSource }} -k ${{ steps.nuget-login.outputs.NUGET_API_KEY || steps.stage.outputs.apiKey }} -ss ${{ steps.stage.outputs.symbolsPushSource }} -sk ${{ steps.nuget-login.outputs.NUGET_API_KEY || steps.stage.outputs.symbolsApiKey }} --retries 10 --skip-duplicate {1}" -bs NewLine -bvs '=' -bf ${{ env.source-packages-to-push }}
+      run: |
+        cb -c "spt|push -s ${{ steps.stage.outputs.pushSource }} -k ${{ steps.nuget-login.outputs.NUGET_API_KEY || steps.stage.outputs.apiKey }} -ss ${{ steps.stage.outputs.symbolsPushSource }} -sk ${{ steps.nuget-login.outputs.NUGET_API_KEY || steps.stage.outputs.symbolsApiKey }} --retries 10 --skip-duplicate {1}" -bs NewLine -bvs '=' -bf ${{ env.source-packages-to-push }}
+        if [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then sleep 300; exit 1; fi
     - name: Complete
       # Turns the marker of a stable version into its release tag, or drops it when nothing was published. After a
       # failed publish the marker stays: re-run the failed job, and it publishes the same version.
