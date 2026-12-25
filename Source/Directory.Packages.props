@@ -17,7 +17,7 @@
     <PackageVersion Include="Sundew.Base.Collections.Primitives" Version="19.0.0" />
     <PackageVersion Include="Sundew.Base.Threading" Version="19.0.0" />
     <PackageVersion Include="Sundew.DiscriminatedUnions" Version="7.0.1" />
-    <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.18" />
+    <PackageVersion Include="Sundew.Packaging.Publish" Version="10.0.20-u20261225-111618-ci" />
     <PackageVersion Include="System.Security.Permissions" Version="11.0.0" />
     <PackageVersion Include="TUnit" Version="1.87.12" />
   </ItemGroup>
