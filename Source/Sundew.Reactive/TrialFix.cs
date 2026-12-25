@@ -12,5 +12,5 @@ namespace Sundew.Reactive;
 /// </summary>
 internal static class TrialFix
 {
-    internal static int Revision() => 1;
+    internal static int Revision() => 2;
 }
