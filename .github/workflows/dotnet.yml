@@ -30,7 +30,6 @@ jobs:
       dev-symbols-source: 'https://www.myget.org/F/sundew-dev/api/v3/index.json'
       packages-to-push: 'logs/packages.push'
       source-packages-to-push: './Source/logs/packages.push'
-      vnr-branch: main
       VERSIONEER_SERVER: ${{ secrets.VERSIONEER_SERVER }}
     steps:
     - name: Checkout
@@ -50,14 +49,9 @@ jobs:
         dotnet tool update Sundew.Packaging.Tool -g --version 10.10.*
         dotnet tool update CommandlineBatcher -g --version 10.6.*
         dotnet tool update Sundew.ChangeAnalysis.Versioning.Tool -g --version 0.1.*
+        dotnet tool update Versioneer.Tool -g --version 0.1.*-*
         echo "git-hash=$(git rev-parse --short=10 HEAD)" >> $GITHUB_OUTPUT
         git log -1 --pretty=%B > git_commit_message.txt
-    - name: Install vnr
-      # From source until the package Versioneer.Tool is published. Then: dotnet tool update Versioneer.Tool -g
-      run: |
-        git clone --quiet --depth 1 --branch ${{ env.vnr-branch }} https://github.com/sundews/versioneer.git "$RUNNER_TEMP/versioneer"
-        dotnet publish "$RUNNER_TEMP/versioneer/Source/Versioneer.Cli" -c Release -r linux-x64 -p:PublishAot=false -o "$RUNNER_TEMP/vnr"
-        echo "$RUNNER_TEMP/vnr" >> $GITHUB_PATH
     - name: Stage
       id: stage
       run: >
