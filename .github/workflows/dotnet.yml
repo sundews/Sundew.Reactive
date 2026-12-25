@@ -84,8 +84,9 @@ jobs:
     - name: Prepare
       id: prepare
       # A stable build takes the package's lease here and waits in line; other builds need no server.
+      # exec: GitHub signals only the shell when a run is cancelled, and vnr then gives up its place in line at once.
       run: >
-        vnr prepare --stage-file stage.json --force-version '"${{ secrets.SPP_FORCE_VERSION_IF_SET }}"'
+        exec vnr prepare --stage-file stage.json --force-version '"${{ secrets.SPP_FORCE_VERSION_IF_SET }}"'
         -o ">|lease={Lease}{NL}" ">|baseVersion={BaseVersion}{NL}" ">|baseSince={BaseSince}{NL}"
         --output-file $GITHUB_OUTPUT
     - name: Version analysis
