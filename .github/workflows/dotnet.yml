@@ -36,6 +36,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
       with:
+        ref: ${{ github.sha }} # by commit: the tag release is gone when a run it started is re-run
         fetch-depth: 0 # vnr and sva find the last release on the history
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
@@ -73,7 +74,11 @@ jobs:
         --output-file $GITHUB_OUTPUT
     - name: 'Remove release tag'
       if: ${{ github.ref == 'refs/tags/release' }}
-      run: git push --delete ${{ env.repository }} ${{ github.ref }}
+      # A re-run finds the tag gone, or pushed again for another commit.
+      run: |
+        if git ls-remote ${{ env.repository }} "$GITHUB_REF" "$GITHUB_REF^{}" | grep -q "^$GITHUB_SHA"; then
+          git push --delete ${{ env.repository }} "$GITHUB_REF"
+        fi
     - name: Restore
       run: dotnet restore ${{ env.solutionPath }} --verbosity normal -s ${{ env.source }}${{ steps.stage.outputs.dev-package-source-if-set }}
     - name: Prepare
