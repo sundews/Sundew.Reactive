@@ -124,7 +124,10 @@ jobs:
     - name: 'Publish package(s)'
       id: publish
       if: ${{ steps.stage.outputs.stage != 'none' }}
-      run: cb -c "spt|push -s ${{ steps.stage.outputs.pushSource }} -k ${{ steps.nuget-login.outputs.NUGET_API_KEY || steps.stage.outputs.apiKey }} -ss ${{ steps.stage.outputs.symbolsPushSource }} -sk ${{ steps.nuget-login.outputs.NUGET_API_KEY || steps.stage.outputs.symbolsApiKey }} --retries 10 --skip-duplicate {1}" -bs NewLine -bvs '=' -bf ${{ env.source-packages-to-push }}
+      run: |
+        cb -c "spt|push -s ${{ steps.stage.outputs.pushSource }} -k ${{ steps.nuget-login.outputs.NUGET_API_KEY || steps.stage.outputs.apiKey }} -ss ${{ steps.stage.outputs.symbolsPushSource }} -sk ${{ steps.nuget-login.outputs.NUGET_API_KEY || steps.stage.outputs.symbolsApiKey }} --retries 10 --skip-duplicate {1}" -bs NewLine -bvs '=' -bf ${{ env.source-packages-to-push }}
+        # A test: the first attempt of a release by tag fails after the upload.
+        if [ "$GITHUB_REF" = refs/tags/release ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then echo 'Failing on purpose.'; exit 1; fi
     - name: Complete
       # Turns the marker of a stable version into its release tag, or drops it when nothing was published. After a
       # failed publish the marker stays: re-run the failed job, and it publishes the same version.
